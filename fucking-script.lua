@@ -1,5 +1,14 @@
--- fucking script v8 complete — potato.cc
-local p,u,w,r,l,m,h=game:GetService("Players"),game:GetService("UserInputService"),game:GetService("Workspace"),game:GetService("RunService"),p.LocalPlayer,l:GetMouse(),w.CurrentCamera
+-- fucking script v8.1 — Madium v2 fix (wait for services)
+wait(1)
+local p,u,w,r,l,m,h
+p=game:GetService("Players")
+u=game:GetService("UserInputService")
+w=game:GetService("Workspace")
+r=game:GetService("RunService")
+l=p.LocalPlayer
+m=l:GetMouse()
+h=w.CurrentCamera
+
 local S={ESP=true,ESPD=5000,AIM=true,AIMF=180,AIMS=0.12,AIMP="Head",AIMV=true,KA=false,KAR=15,KAS=0.1,AS=true,REP=true,REPR=30}
 local E={}local T={}local LH=0
 local function CE(pl)if E[pl]then return end;local c=pl.Character;if not c then return end;local hd=c:FindFirstChild("Head");if not hd then return end;local bg=Instance.new("BillboardGui",hd);bg.Size=UDim2.new(0,200,0,28);bg.StudsOffset=Vector3.new(0,2.5,0);bg.AlwaysOnTop=true;local nm=Instance.new("TextLabel",bg);nm.Size=UDim2.new(1,0,0,13);nm.Position=UDim2.new(0,0,0,-13);nm.BackgroundTransparency=1;nm.TextColor3=Color3.new(1,1,1);nm.TextStrokeTransparency=0.5;nm.Text=pl.Name;nm.Font=Enum.Font.SourceSansBold;nm.TextSize=12;local ds=Instance.new("TextLabel",bg);ds.Size=UDim2.new(1,0,0,11);ds.BackgroundTransparency=1;ds.TextColor3=Color3.new(0.8,0.8,0.8);ds.TextStrokeTransparency=0.5;ds.Text="0s";ds.Font=Enum.Font.SourceSans;ds.TextSize=10;E[pl]={B=bg,D=ds}end
@@ -13,7 +22,6 @@ local function KS()if not S.KA then return end;if tick()-LH<S.KAS then return en
 local function AN()if not S.AS then return end;local ch=l.Character;if not ch then return end;local hm=ch:FindFirstChildOfClass("Humanoid");if hm then hm:SetStateEnabled(Enum.HumanoidStateType.FallingDown,false)hm:SetStateEnabled(Enum.HumanoidStateType.Ragdoll,false)end end
 local function AR()if not S.REP then return end;local ch=l.Character;if not ch then return end;local mr=ch:FindFirstChild("HumanoidRootPart");if not mr then return end;for _,obj in ipairs(w:GetDescendants())do if obj:IsA("BasePart")and obj.Name:lower():find("gen")then if(mr.Position-obj.Position).Magnitude<=S.REPR then local pp=obj:FindFirstChildOfClass("ProximityPrompt");if pp then pcall(function()fireproximityprompt(pp)end)end;local cd=obj:FindFirstChildOfClass("ClickDetector");if cd then pcall(function()fireclickdetector(cd)end)end end end end end
 
--- UI
 local cg=pcall(function()return game:GetService("CoreGui")end)and game:GetService("CoreGui")or l.PlayerGui
 local sg=Instance.new("ScreenGui",cg);sg.Name="FS"
 local mn=Instance.new("Frame",sg);mn.Size=UDim2.new(0,320,0,220);mn.Position=UDim2.new(0,120,0,100);mn.BackgroundColor3=Color3.fromRGB(15,15,20);mn.BorderSizePixel=0
@@ -71,4 +79,4 @@ p.PlayerRemoving:Connect(RE)
 r.RenderStepped:Connect(function()pcall(UE)pcall(UT)pcall(AS)end)
 r.Heartbeat:Connect(function()pcall(KS)pcall(AN)pcall(AR)end)
 
-print("fucking script v8 loaded | RCtrl | potato.cc")
+print("fucking script v8.1 loaded | RCtrl | potato.cc")
